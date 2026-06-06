@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Sorry, Sadu ❤️</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Outfit:wght@300..900&family=Sacramento&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 3D Canvas Background -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Custom Sparkle Canvas for 2D overlay effects -->
+    <canvas id="sparkle-canvas"></canvas>
+
+    <!-- Music Control -->
+    <button id="music-btn" aria-label="Toggle Music" class="floating-btn">
+        <i class="fas fa-music"></i>
+        <span class="music-wave">
+            <span></span>
+            <span></span>
+            <span></span>
+        </span>
+    </button>
+
+    <!-- Preloader -->
+    <div id="loader" class="loader-container">
+        <div class="loader-content">
+            <div class="heart-loader">
+                <svg viewBox="0 0 32 29.6" class="beating-heart-svg">
+                    <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+                    c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+                </svg>
+            </div>
+            <h2>Preparing something special for Sadu...</h2>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="app-container">
+        
+        <!-- SCREEN 1: THE ENVELOPE -->
+        <section id="screen-envelope" class="screen active">
+            <div class="intro-box">
+                <h1 class="sacramento-text animate-fade-in">Dearest Sadu,</h1>
+                <p class="subtitle animate-fade-in-delayed">You have a secret letter waiting for you. Click to open it.</p>
+            </div>
+            
+            <div class="envelope-wrapper">
+                <div class="envelope">
+                    <div class="flap"></div>
+                    <div class="pocket"></div>
+                    <div class="letter-preview">
+                        <div class="heart-seal">❤️</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Sticker -->
+            <div class="sticker-container animate-fade-in-delayed">
+                <img src="images/img1.jpg" alt="I Miss You" class="cute-sticker">
+            </div>
+        </section>
+
+        <!-- SCREEN 2: THE APOLOGY NOTE -->
+        <section id="screen-apology" class="screen">
+            <div class="letter-layout">
+                <!-- Polaroid Card -->
+                <div class="polaroid-card polaroid-single rotate-left animate-float">
+                    <div class="polaroid-img-wrapper">
+                        <img src="images/img3.jpg" alt="My Beautiful Sadu">
+                    </div>
+                    <p class="polaroid-caption">My beautiful Sadu 🌸</p>
+                </div>
+
+                <!-- Letter -->
+                <div class="glass-card letter-card">
+                    <div class="letter-header">
+                        <span class="stamp-icon">💌</span>
+                        <h2 class="fredoka-text text-gradient">My Confession</h2>
+                    </div>
+                    <div class="letter-body">
+                        <p id="typewriter-text"></p>
+                    </div>
+                    <div class="letter-footer">
+                        <button id="btn-read-more" class="cute-btn primary-btn">
+                            <span>Read My Heart</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 3: THE INTERROGATION (CHOOSE SINCERELY) -->
+        <section id="screen-decision" class="screen">
+            <div class="glass-card decision-card">
+                <!-- Interactive photo card replaces emoticon -->
+                <div class="polaroid-card decision-photo-card animate-pulse-slow">
+                    <div class="polaroid-img-wrapper">
+                        <img id="decision-photo" src="images/img2.jpg" alt="Sadu's Expression">
+                        <div class="decision-emoji-badge" id="emoticon-face">🥺</div>
+                    </div>
+                    <p class="polaroid-caption">Thinking of you...</p>
+                </div>
+
+                <h2 class="fredoka-text question-text">Will you forgive your silly boy, Sadu?</h2>
+                <p class="question-sub">I promise to make things right. Please? ❤️</p>
+                
+                <div class="decision-buttons">
+                    <button id="btn-yes" class="cute-btn yes-btn">
+                        <i class="fas fa-heart"></i> Yes, I Forgive You!
+                    </button>
+                    <button id="btn-no" class="cute-btn no-btn">
+                        No 😢
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 4: THE CELEBRATION & INTERACTIVE CORNER -->
+        <section id="screen-celebration" class="screen">
+            <div class="celebration-layout">
+                <!-- Left Column: Big Interactive Heart & Stats & Photo Gallery -->
+                <div class="column-left">
+                    <div class="glass-card heart-focus-card">
+                        <div class="heart-badge">Sadu's Forgiveness Level</div>
+                        <div class="meter-container animate-pulse-slow">
+                            <div class="love-meter">
+                                <div class="love-fill" id="love-fill-meter">100%</div>
+                            </div>
+                        </div>
+
+                        <!-- 3D Polaroid stack of memories -->
+                        <div class="polaroid-stack-container">
+                            <div class="polaroid-stack">
+                                <div class="polaroid-card stack-card" style="--rand-rot: -4deg; z-index: 4;" onclick="rotateStack(this)">
+                                    <div class="polaroid-img-wrapper">
+                                        <img src="images/img5.jpg" alt="Sadu Happy">
+                                    </div>
+                                    <p class="polaroid-caption">My favorite laugh! 🦜❤️</p>
+                                </div>
+                                <div class="polaroid-card stack-card" style="--rand-rot: 3deg; z-index: 3;" onclick="rotateStack(this)">
+                                    <div class="polaroid-img-wrapper">
+                                        <img src="images/img4.jpg" alt="Sadu Plaid">
+                                    </div>
+                                    <p class="polaroid-caption">Your smile lights up my day 🥰</p>
+                                </div>
+                                <div class="polaroid-card stack-card" style="--rand-rot: -2deg; z-index: 2;" onclick="rotateStack(this)">
+                                    <div class="polaroid-img-wrapper">
+                                        <img src="images/img3.jpg" alt="Sadu Flower">
+                                    </div>
+                                    <p class="polaroid-caption">Cutest flower girl 🌸✨</p>
+                                </div>
+                                <div class="polaroid-card stack-card" style="--rand-rot: 5deg; z-index: 1;" onclick="rotateStack(this)">
+                                    <div class="polaroid-img-wrapper">
+                                        <img src="images/img2.jpg" alt="Sadu Purple">
+                                    </div>
+                                    <p class="polaroid-caption">Even when you're angry, you're cute! 🥺💜</p>
+                                </div>
+                            </div>
+                            <p class="stack-hint"><i class="fas fa-hand-pointer"></i> Tap photo to see another memory!</p>
+                        </div>
+                        
+                        <div class="heart-interactive-trigger mt-1">
+                            <p class="tap-hint"><i class="fas fa-hand-pointer"></i> Tap the 3D heart on the screen to send love!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Love Dashboard -->
+                <div class="column-right">
+                    <!-- Dashboard Tabs -->
+                    <div class="dashboard-tabs">
+                        <button class="tab-btn active" data-tab="tab-coupons">
+                            <i class="fas fa-ticket-alt"></i> <span>Coupons</span>
+                        </button>
+                        <button class="tab-btn" data-tab="tab-jar">
+                            <i class="fas fa-cookie-jar"></i> <span>Memory Jar</span>
+                        </button>
+                        <button class="tab-btn" data-tab="tab-promises">
+                            <i class="fas fa-star"></i> <span>My Promises</span>
+                        </button>
+                    </div>
+
+                    <!-- Tab Content: Coupons -->
+                    <div id="tab-coupons" class="tab-content active">
+                        <h3 class="fredoka-text">Sadu's Special Apology Coupons 🎟️</h3>
+                        <p class="section-desc">You can redeem these coupons anytime. I MUST honor them immediately!</p>
+                        <div class="coupons-grid">
+                            <div class="coupon-card" id="coupon-hug">
+                                <div class="coupon-pattern"></div>
+                                <div class="coupon-badge">Redeemable</div>
+                                <div class="coupon-icon">🤗</div>
+                                <h4>1x Infinite Warm Hug</h4>
+                                <p>Cures all mood swings, sadness, and cold weather. Completely free.</p>
+                                <button class="redeem-btn" onclick="redeemCoupon('hug')">Redeem Coupon</button>
+                            </div>
+                            <div class="coupon-card" id="coupon-food">
+                                <div class="coupon-pattern"></div>
+                                <div class="coupon-badge">Redeemable</div>
+                                <div class="coupon-icon">🍧</div>
+                                <h4>1x Late Night Dessert</h4>
+                                <p>Sadu gets her favorite ice cream/chocolate delivered at any hour.</p>
+                                <button class="redeem-btn" onclick="redeemCoupon('food')">Redeem Coupon</button>
+                            </div>
+                            <div class="coupon-card" id="coupon-angry">
+                                <div class="coupon-pattern"></div>
+                                <div class="coupon-badge">Redeemable</div>
+                                <div class="coupon-icon">😤</div>
+                                <h4>1x "Right to be Mad"</h4>
+                                <p>Kapil is not allowed to argue back. Sadu wins the debate instantly.</p>
+                                <button class="redeem-btn" onclick="redeemCoupon('angry')">Redeem Coupon</button>
+                            </div>
+                            <div class="coupon-card" id="coupon-cuddle">
+                                <div class="coupon-pattern"></div>
+                                <div class="coupon-badge">Redeemable</div>
+                                <div class="coupon-icon">🧸</div>
+                                <h4>1x Netflix & Cuddle</h4>
+                                <p>No phone distractions, just movie night and cozy vibes with your boy.</p>
+                                <button class="redeem-btn" onclick="redeemCoupon('cuddle')">Redeem Coupon</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content: Memory Jar -->
+                    <div id="tab-jar" class="tab-content">
+                        <h3 class="fredoka-text">Sadu's Sweet Memory Jar 🍯</h3>
+                        <p class="section-desc">Whenever you doubt how much you mean to me, pull a note from this jar.</p>
+                        <div class="jar-container">
+                            <div class="cute-jar" id="jar-clicker">
+                                <div class="jar-lid"></div>
+                                <div class="jar-body">
+                                    <div class="heart-inside">❤️</div>
+                                    <div class="little-notes">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="jar-action-area">
+                                <button id="btn-pull-note" class="cute-btn secondary-btn">
+                                    <i class="fas fa-hand-holding-heart"></i> Pull a Note
+                                </button>
+                                <div id="note-display" class="note-paper-popup">
+                                    <p class="note-text">Click the jar or the button to pull out a reason!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content: Promises -->
+                    <div id="tab-promises" class="tab-content">
+                        <h3 class="fredoka-text">My Promises to Sadu 🤝</h3>
+                        <p class="section-desc">Things I vow to do to make sure we stay happy together.</p>
+                        <ul class="promises-list">
+                            <li>
+                                <div class="promise-icon"><i class="fas fa-check-circle"></i></div>
+                                <div class="promise-details">
+                                    <h4>Listen First, Speak Second</h4>
+                                    <p>I will always try to understand your feelings before explaining myself.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="promise-icon"><i class="fas fa-check-circle"></i></div>
+                                <div class="promise-details">
+                                    <h4>Never Go to Bed Angry</h4>
+                                    <p>No matter how big the issue, we'll talk it out and resolve it before sleeping.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="promise-icon"><i class="fas fa-check-circle"></i></div>
+                                <div class="promise-details">
+                                    <h4>Make You Laugh Every Day</h4>
+                                    <p>Even if I have to make silly faces or tell dad jokes, your smile is my priority.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="promise-icon"><i class="fas fa-check-circle"></i></div>
+                                <div class="promise-details">
+                                    <h4>Always Be Your Safe Space</h4>
+                                    <p>Whenever life gets hard, you can run to me and feel safe, protected, and loved.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Custom Modal for Coupon Redeems -->
+    <div id="coupon-modal" class="modal-overlay">
+        <div class="modal-content glass-card">
+            <div class="modal-confetti">🎉</div>
+            <h3 class="fredoka-text" id="modal-title">Coupon Activated!</h3>
+            <p id="modal-body">Description here.</p>
+            <div class="ticket-stub">
+                <span class="ticket-serial" id="modal-serial">TKT-XXXX</span>
+                <span class="ticket-status">STAMPED: FORGIVEN</span>
+            </div>
+            <button id="modal-close-btn" class="cute-btn primary-btn">Yay, thanks!</button>
+        </div>
+    </div>
+
+    <!-- Background music node initialization placeholder -->
+    <!-- Libraries -->
+    <!-- Libraries (Loaded locally for offline reliability) -->
+    <script src="libs/three.min.js"></script>
+    <script src="libs/gsap.min.js"></script>
+    <script src="libs/confetti.browser.min.js"></script>
+    <!-- Custom script -->
+    <script src="script.js"></script>
+</body>
+</html>
